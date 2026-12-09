@@ -1,0 +1,188 @@
+.game {
+  position: fixed;
+  inset: 0;
+  background: #201a2c;
+  z-index: 10;
+  touch-action: none;
+}
+.game canvas {
+  touch-action: none;
+  display: block;
+}
+.hud,
+.vitals,
+.hotbar,
+.prompt,
+.notice,
+.gameLoad {
+  position: absolute;
+  background: #191321d9;
+  border: 1px solid #6a5873;
+  border-radius: 10px;
+  padding: 12px;
+}
+.objective {
+  top: 18px;
+  left: 18px;
+  display: grid;
+  gap: 5px;
+}
+.objective small {
+  font: 9px var(--mono);
+  letter-spacing: 1.2px;
+  color: #d7b4f7;
+}
+.objective strong {
+  font-size: 17px;
+}
+.objective span,
+.vitals span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hud svg,
+.vitals svg {
+  width: 15px;
+}
+.timer {
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 12px;
+  font: 18px var(--mono);
+  color: #f7ce8a;
+}
+.vitals {
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  gap: 5px;
+}
+.vitals progress {
+  width: 86px;
+  height: 6px;
+  accent-color: #d6afe6;
+}
+.hotbar {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+}
+.hotbar button {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #584965;
+  border-radius: 6px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hotbar .selected {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.hotbar small,
+.hotbar b {
+  position: absolute;
+  font: 8px var(--mono);
+  top: 2px;
+  left: 4px;
+}
+.hotbar b {
+  top: auto;
+  bottom: 1px;
+  left: auto;
+  right: 3px;
+}
+.hotbar svg {
+  width: 17px;
+}
+.prompt,
+.notice {
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.notice {
+  z-index: 8;
+  bottom: 30%;
+  max-width: 90vw;
+  white-space: normal;
+  text-align: center;
+}
+.gameLoad {
+  z-index: 2;
+  top: 42%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+.touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch {
+    display: flex;
+    position: absolute;
+    bottom: 80px;
+    left: 10px;
+    right: 10px;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .pad,
+  .touchActs button {
+    pointer-events: auto;
+    background: #231b33bb;
+    border: 1px solid #b099c4;
+    border-radius: 18px;
+    touch-action: none;
+  }
+  .pad {
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+  }
+  .touchActs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .touchActs button {
+    padding: 5px;
+  }
+  .vitals {
+    top: 105px;
+    bottom: auto;
+  }
+  .prompt {
+    bottom: 180px;
+  }
+}
+@media (max-width: 650px) {
+  .objective {
+    max-width: 65vw;
+  }
+  .hotbar {
+    bottom: 6px;
+  }
+  .vitals {
+    top: 115px;
+    bottom: auto;
+  }
+}
+.timer small {
+  align-self: center;
+  font-size: 9px;
+  color: var(--muted);
+}
+.game:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 49% 48%,transparent 36%,#02060b42 72%,#020509b8 100%);box-shadow:inset 0 0 50px #07101b4a}.game>.hud,.game>.hotbar,.game>.vitals,.game>.prompt,.game>.touch{z-index:1}.game .hud,.game .vitals,.game .hotbar{background:#0c13188a;border:1px solid #9ca8ab36;color:#d2d4cd;border-radius:2px}.game .objective small{color:#a2b1b4}.game .objective strong{font-size:14px;font-weight:500}.game .objective span{font-size:11px;opacity:.8}.game .hotbar button{border-color:#79838155;border-radius:2px}.game .timer{font-size:15px}.game .hotbar{opacity:.76}.game .hud.timer button{color:#d1ccbf}
